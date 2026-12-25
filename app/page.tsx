@@ -35,6 +35,6 @@ export default function Home() {
 
     <section className="ask-section page-pad"><SectionLabel number="08">PORTFOLIO AI</SectionLabel><AskHari/></section>
 
-    <footer className="footer page-pad"><div><span className="eyebrow">LET'S BUILD SOMETHING</span><h2>Have a problem<br/><em>worth solving?</em></h2></div><div className="footer-links"><a href={`mailto:${profile.email}`}>{profile.email}</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a></div><p className="fine">© 2026 Hari Om Mishra. Portfolio content is based on documented resume/project information.</p></footer>
+    <footer className="footer page-pad"><div><span className="eyebrow">LET'S BUILD SOMETHING</span><h2>Have a problem<br/><em>worth solving?</em></h2></div><div className="footer-links"><a href={`mailto:${profile.email}`}>{profile.email}</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a></div><p className="fine">© 2026 Hari Om Mishra.</p></footer>
   </main>;
 }
