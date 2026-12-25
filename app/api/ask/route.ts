@@ -1,17 +1,20 @@
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
-import { profile, projects, skills, experience } from "@/lib/data";
+import { profile, projects, skills, experience, achievements, certifications, education } from "@/lib/data";
 
-const source = JSON.stringify({ profile, projects, skills, experience });
+const source = JSON.stringify({ profile, projects, skills, experience, achievements, certifications, education });
 
 const fallback = (q: string) => {
   const x = q.toLowerCase();
-  if (x.includes("spring") || x.includes("microservice")) return "Hari's portfolio documents Spring Boot and microservices work, including an Order & Inventory system with independent services, REST communication, failure/timeout handling and JUnit-tested business logic.";
-  if (x.includes("wallet") || x.includes("transaction")) return "The Digital Wallet project covers deposits, withdrawals and peer-to-peer transfers. The resume states that ACID transactions and optimistic locking were used to prevent balance errors under concurrent transfers.";
-  if (x.includes("auth") || x.includes("security") || x.includes("jwt")) return "The Full-Stack E-Commerce project uses Spring Security, JWT and role-based access control, according to Hari's resume.";
-  if (x.includes("react")) return "Hari's documented frontend work includes React.js, Hooks, HTML, CSS, JavaScript ES6 and Fetch API, including a Task Manager and an e-commerce storefront.";
-  if (x.includes("skill") || x.includes("technology") || x.includes("stack")) return "The documented stack includes Java, SQL, JavaScript, C/C++ and Python; Spring Boot, REST, JPA/Hibernate and Spring Security; React; MySQL; and tools including Git, Maven, Postman and JUnit.";
-  return "I can answer questions about Hari's documented projects, technologies, experience and education. Try asking about Spring Boot, microservices, React, authentication, the Digital Wallet or the Order & Inventory project.";
+  if (/\bai\b/.test(x) || x.includes("agent") || x.includes("planner")) {
+    const project = projects[0];
+    return project.title + ": " + project.details.join(" ");
+  }
+  const project = projects.find(p => x.includes(p.title.toLowerCase()) || p.slug.split("-").some(word => word.length > 5 && x.includes(word)));
+  if (project) return project.title + ": " + project.details.join(" ");
+  if (x.includes("cloud") || x.includes("deploy")) return "The e-commerce application uses Vercel, Render and TiDB Cloud. The Agentic AI Task Assistant is live on Streamlit.";
+  if (x.includes("skill") || x.includes("stack") || x.includes("technology")) return Object.entries(skills).map(([group, items]) => group + ": " + items.join(", ")).join(". ");
+  return "Hari is an entry-level Java Backend Developer. The portfolio documents " + projects.map(p => p.title).join(", ") + ", and Core & Advanced Java training at GrasTech.";
 };
 
 export async function POST(req: Request) {
