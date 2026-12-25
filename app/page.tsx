@@ -4,16 +4,16 @@ import { motion } from "motion/react";
 import { Architecture } from "@/components/Architecture";
 import { AskHari } from "@/components/AskHari";
 import { SectionLabel } from "@/components/SectionLabel";
-import { experience, profile, projects, skills } from "@/lib/data";
+import { achievements, certifications, education, experience, profile, projects, skills } from "@/lib/data";
 
 export default function Home() {
   return <main>
     <header className="nav"><Link href="#top" className="wordmark">HARI OM<span> / ENGINEERING</span></Link><nav><a href="#work">WORK</a><a href="#experience">EXPERIENCE</a><a href="#stack">STACK</a><a href="#about">ABOUT</a></nav><a className="resume" href="/Hari-Om-Mishra-Resume.pdf" target="_blank">RESUME ↗</a></header>
 
     <section id="top" className="hero page-pad">
-      <div className="hero-meta"><span>01 / PORTFOLIO</span><span>JAVA · SPRING BOOT · REACT</span></div>
+      <div className="hero-meta"><span>01 / PORTFOLIO</span><span>JAVA · SPRING BOOT · PYTHON</span></div>
       <div className="hero-grid">
-        <div><p className="kicker">SOFTWARE ENGINEERING PORTFOLIO</p><h1>I build software<br/><em>that solves problems.</em></h1><p className="hero-summary">{profile.summary}</p><div className="actions"><a className="button dark" href="#work">VIEW SELECTED WORK</a><a className="button light" href={`mailto:${profile.email}`}>GET IN TOUCH</a></div></div>
+        <div><p className="kicker">{profile.name.toUpperCase()} / {profile.role.toUpperCase()}</p><h1>I build software<br/><em>that solves problems.</em></h1><p className="hero-summary">{profile.summary}</p><div className="actions"><a className="button dark" href="#work">VIEW SELECTED WORK</a><a className="button light" href={`mailto:${profile.email}`}>GET IN TOUCH</a></div></div>
         <div className="hero-diagram"><div className="diagram-caption">SYSTEM / 001</div><Architecture nodes={["React interface", "REST API", "Spring Boot", "MySQL"]}/><div className="diagram-foot"><span>ARCHITECTURE-FIRST</span><span>JAVA / WEB</span></div></div>
       </div>
       <div className="scroll-note"><span>SCROLL TO EXPLORE</span><span>↓</span></div>
@@ -29,9 +29,11 @@ export default function Home() {
 
     <section id="experience" className="section page-pad"><SectionLabel number="05">EXPERIENCE</SectionLabel><div className="experience-list">{experience.map((e, i) => <motion.div className="experience-row" key={i} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: i * .05 }}><span>{e.year}</span><div><h3>{e.title}</h3><p className="org">{e.org}</p><p>{e.body}</p></div></motion.div>)}</div></section>
 
-    <section id="about" className="about page-pad"><SectionLabel number="06">ABOUT / EDUCATION</SectionLabel><div className="about-grid"><div><h2>Computer Science<br/><em>in progress.</em></h2><p>Building a foundation across object-oriented programming, data structures and algorithms, databases, operating systems and software development practices.</p></div><div className="education"><span>2023 — 2027</span><h3>B.Tech — Computer Science & Engineering</h3><p>Dr. A.P.J. Abdul Kalam Technical University</p></div></div></section>
+    <section id="about" className="about page-pad"><SectionLabel number="06">ABOUT / EDUCATION</SectionLabel><div className="about-grid"><div><h2>Computer Science<br/><em>in progress.</em></h2><p>{education.institution}</p></div><div className="education"><span>{education.years}</span><h3>{education.degree}</h3><p>CGPA: {education.cgpa}</p></div></div></section>
 
-    <section className="ask-section page-pad"><SectionLabel number="07">PORTFOLIO AI</SectionLabel><AskHari/></section>
+    <section className="section page-pad"><SectionLabel number="07">ACHIEVEMENTS & CERTIFICATIONS</SectionLabel><div className="stack-layout"><h2>Achievements<br/><em>and learning.</em></h2><div className="stack-groups"><div className="stack-group"><span>ACHIEVEMENTS</span><div>{achievements.map(a => <p key={a}>{a}</p>)}</div></div><div className="stack-group"><span>CERTIFICATIONS</span><div>{certifications.map(c => <p key={c}>{c}</p>)}</div></div></div></div></section>
+
+    <section className="ask-section page-pad"><SectionLabel number="08">PORTFOLIO AI</SectionLabel><AskHari/></section>
 
     <footer className="footer page-pad"><div><span className="eyebrow">LET'S BUILD SOMETHING</span><h2>Have a problem<br/><em>worth solving?</em></h2></div><div className="footer-links"><a href={`mailto:${profile.email}`}>{profile.email}</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a></div><p className="fine">© 2026 Hari Om Mishra. Portfolio content is based on documented resume/project information.</p></footer>
   </main>;
