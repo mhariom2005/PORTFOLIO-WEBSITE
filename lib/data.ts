@@ -3,7 +3,7 @@ export const profile = {
   role: "Entry-level Java Backend Developer",
   email: "mhariom794@gmail.com",
   location: "Lucknow, Uttar Pradesh, India",
-  linkedin: "https://linkedin.com/in/hari-om-mishra",
+  linkedin: "https://www.linkedin.com/in/hari-om-mishra7/",
   github: "https://github.com/mhariom2005",
   summary: "Entry-level Java Backend Developer and B.Tech Computer Science & Engineering student (2027). I build REST APIs and full-stack applications with Java, Spring Boot and MySQL, and led a four-member AI project team. My work includes two live cloud-deployed applications and 150+ LeetCode problems solved.",
 };
