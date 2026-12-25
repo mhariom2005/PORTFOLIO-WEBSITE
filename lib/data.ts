@@ -1,85 +1,119 @@
 export const profile = {
-  name: "HARI OM MISHRA",
-  role: "Java Developer | Spring Boot Microservices | React",
+  name: "Hari Om Mishra",
+  role: "Entry-level Java Backend Developer",
   email: "mhariom794@gmail.com",
+  location: "Lucknow, Uttar Pradesh, India",
   linkedin: "https://linkedin.com/in/hari-om-mishra",
   github: "https://github.com/mhariom2005",
-  summary:
-    "B.Tech Computer Science student and aspiring Java Developer with formal training in Core Java and Advanced Java and hands-on experience building Spring Boot microservices, RESTful APIs, and React interfaces backed by MySQL.",
+  summary: "Entry-level Java Backend Developer and B.Tech Computer Science & Engineering student (2027). I build REST APIs and full-stack applications with Java, Spring Boot and MySQL, and led a four-member AI project team. My work includes two live cloud-deployed applications and 150+ LeetCode problems solved.",
 };
 
 export const skills = {
-  languages: ["Java", "SQL", "JavaScript", "C", "C++", "Python"],
-  backend: ["Spring Boot", "Microservices", "REST APIs", "Spring MVC", "Spring Data JPA", "Hibernate", "Spring Security", "JWT", "JDBC", "Servlets", "JSP"],
-  frontend: ["React.js", "Hooks", "HTML", "CSS", "JavaScript ES6", "Fetch API"],
-  data: ["MySQL", "DBMS", "SQL Queries", "Joins", "Normalization", "Indexing Basics"],
-  fundamentals: ["DSA", "OOP", "Operating Systems", "Multithreading", "Collections", "Exception Handling"],
-  tools: ["Git", "GitHub", "Maven", "Postman", "JUnit", "Eclipse", "IntelliJ IDEA", "VS Code", "Agile/Scrum", "CI Basics", "Code Reviews"],
+  languages: ["Java", "Python", "SQL", "JavaScript", "TypeScript"],
+  backend: ["Spring Boot", "Spring MVC", "Spring Security", "Spring Data JPA", "Hibernate", "RESTful APIs", "Microservices", "JWT", "Swagger/OpenAPI", "JDBC"],
+  frontend: ["React.js", "HTML", "CSS", "Streamlit"],
+  data: ["MySQL", "SQLite", "TiDB Cloud"],
+  testing: ["JUnit", "pytest", "Postman", "Unit Testing"],
+  tools: ["Git", "GitHub", "Maven", "Docker", "Render", "Vercel", "Agile"],
+  ai: ["LangChain", "OpenAI API"],
+  fundamentals: ["Data Structures & Algorithms", "OOP", "DBMS", "Multithreading", "Concurrency"],
 };
 
-export const projects = [
+type Project = {
+  slug: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  stack: string[];
+  details: string[];
+  diagram: string[];
+  github?: string;
+  live?: string;
+};
+
+export const projects: Project[] = [
   {
-    slug: "order-inventory-microservices",
+    slug: "agentic-ai-task-assistant",
     number: "01",
-    title: "Order & Inventory",
-    subtitle: "Microservices",
-    description: "An order system split into independent services with separate data stores and REST communication.",
-    stack: ["Java", "Spring Boot", "REST", "MySQL", "Maven", "JUnit"],
+    title: "Agentic AI Task Assistant",
+    subtitle: "Team Lead · Team of 4",
+    description: "A Python and LangChain assistant with 12 validated tools, a deterministic daily planner and Google Calendar sync.",
+    stack: ["Python", "LangChain", "Streamlit", "SQLite"],
     details: [
-      "Separated Order and Inventory responsibilities into independent services.",
-      "Connected services over REST to verify and update stock.",
-      "Included failure and timeout handling and unit-tested business logic."
+      "Led a four-member team to build an LLM agent with 12 validated tools and a JSON output contract that prevents unconfirmed actions.",
+      "Engineered a deterministic daily planner for 100% reproducible plans and Google Calendar sync using OAuth.",
+      "Validated behavior with 14 passing unit tests."
     ],
-    diagram: ["Order Service", "REST", "Inventory Service"],
+    diagram: ["Streamlit", "LangChain agent", "Validated tools", "SQLite / Calendar"],
+    github: "https://github.com/mhariom2005/AGENTIC-AI-TASK-ASSISTANT",
+    live: "https://hari-om-agentic-assistant.streamlit.app",
   },
   {
     slug: "full-stack-ecommerce",
     number: "02",
-    title: "Full-Stack E-Commerce",
-    subtitle: "Secure application",
-    description: "A React storefront backed by secure Spring Boot APIs with authentication, authorization and transactional stock/order validation.",
-    stack: ["React", "Java", "Spring Boot", "Spring Security", "JWT", "JPA", "MySQL"],
+    title: "Full-Stack E-Commerce Application",
+    subtitle: "Cloud-deployed application",
+    description: "A React shopping platform with a Spring Boot backend, deployed on Vercel, Render and TiDB Cloud.",
+    stack: ["React", "TypeScript", "Spring Boot", "MySQL", "Docker"],
     details: [
-      "Built product listing, cart, checkout and order history flows.",
-      "Used JWT and role-based access control with Spring Security.",
-      "Added transactional validation, pagination, search and JUnit tests."
+      "Developed and deployed login, product catalog, cart, checkout and order history flows, verified end-to-end with 12 products across four categories.",
+      "Used Spring Security, JWT and role-based access control for Admin and Customer roles.",
+      "Deployed across Vercel, Render with Docker and TiDB Cloud, and documented the API with Swagger/OpenAPI."
     ],
-    diagram: ["React", "REST API", "Spring Security", "MySQL"],
+    diagram: ["React / Vercel", "Spring Boot / Render", "TiDB Cloud"],
+    github: "https://github.com/mhariom2005/FULLSTACK-ECOMMERCE",
+    live: "https://fullstack-ecommerce-pink.vercel.app",
+  },
+  {
+    slug: "order-inventory-microservices",
+    number: "03",
+    title: "Order & Inventory Microservices",
+    subtitle: "Backend architecture",
+    description: "Two independent Spring Boot services with separate databases and REST APIs for order and inventory operations.",
+    stack: ["Java", "Spring Boot", "MySQL", "JUnit"],
+    details: [
+      "Designed two independent Spring Boot microservices with separate databases and REST APIs.",
+      "Implemented timeout and failure handling to keep stock consistent.",
+      "Tested core business logic with JUnit."
+    ],
+    diagram: ["Order Service", "REST", "Inventory Service"],
+    github: "https://github.com/mhariom2005/ORDERS_MICROSERVICES",
   },
   {
     slug: "digital-wallet",
-    number: "03",
-    title: "Digital Wallet",
+    number: "04",
+    title: "Digital Wallet & Transaction System",
     subtitle: "Transaction system",
-    description: "A transaction-focused backend for deposits, withdrawals and peer-to-peer transfers with consistency safeguards.",
+    description: "A Spring Boot transaction backend supporting deposits, withdrawals and transfers with queryable transaction history.",
     stack: ["Java", "Spring Boot", "JPA", "Hibernate", "MySQL"],
     details: [
-      "Implemented deposits, withdrawals and peer-to-peer transfers.",
-      "Maintained full transaction history.",
-      "Used ACID transactions and optimistic locking to prevent balance errors under concurrent transfers."
+      "Developed deposit, withdrawal and transfer APIs with a queryable transaction history.",
+      "Used ACID transactions and optimistic locking to eliminate race conditions under concurrent transfers."
     ],
     diagram: ["Wallet A", "Transaction", "Wallet B"],
-  },
-  {
-    slug: "task-manager",
-    number: "04",
-    title: "Task Manager",
-    subtitle: "React web app",
-    description: "A responsive task-management interface built with reusable React components and REST API integration.",
-    stack: ["React", "JavaScript", "REST API", "Git"],
-    details: [
-      "Implemented add, edit, delete and filter features.",
-      "Used reusable components and React Hooks.",
-      "Integrated REST APIs with Fetch API and version-controlled the project with Git and GitHub."
-    ],
-    diagram: ["React UI", "Fetch API", "Task API"],
   },
 ];
 
 export const experience = [
-  { year: "2026", title: "Java & Spring Boot Developer", org: "Project Experience", body: "Built web applications using Java, Spring Boot and RESTful API design; applied data structures and algorithms, debugging, JUnit tests and code review practices." },
-  { year: "2026", title: "Web, React & Python Developer", org: "Project Experience", body: "Developed responsive applications using React, HTML, CSS and JavaScript with REST integrations, plus Python-based solutions; used Git and GitHub for version control." },
-  { year: "2025", title: "Summer Training Program — Core Java & Advanced Java", org: "GrasTech", body: "Completed intensive training in OOP, collections, exception handling, multithreading, JDBC, Servlets and JSP, with practical mini-projects and debugging." },
-  { year: "2025", title: "Entrepreneurship Trainee", org: "Wadhwani Foundation", body: "Completed training in business strategy, organizational operations and structured problem-solving methods." },
-  { year: "2025", title: "Workshop Participant", org: "Softpro Technology", body: "Participated in project-based software development training through hands-on exercises." },
+  { year: "Training", title: "Summer Training: Core & Advanced Java", org: "GrasTech", body: "Developed database-driven web applications with JDBC, Servlets and JSP, and covered OOP, collections and multithreading." },
 ];
+
+export const achievements = [
+  "Solved 150+ LeetCode problems.",
+  "Led a four-member major project team.",
+  "Won 3rd place in Nukkad Natak at Alcheringa, IIT Guwahati, as a Rangbhoomi drama club member.",
+];
+
+export const certifications = [
+  "The Ultimate Java Programming Course · Udemy · Jan 2026",
+  "Complete Python Course: Beginner To Advanced · Udemy · Jan 2026",
+  "Entrepreneurship Trainee · Wadhwani Foundation",
+];
+
+export const education = {
+  degree: "B.Tech, Computer Science & Engineering",
+  institution: "Babu Banarasi Das Northern India Institute of Technology, Lucknow (AKTU)",
+  years: "2023 — 2027",
+  cgpa: "7.835 / 10 (current)",
+};
