@@ -3,9 +3,9 @@ import { useState } from "react";
 
 const prompts = [
   "What has Hari built with Spring Boot?",
-  "Explain the Digital Wallet project.",
+  "Explain the Agentic AI Task Assistant.",
   "What technologies does Hari use?",
-  "Has Hari worked with authentication?",
+  "What did Hari deploy to the cloud?",
 ];
 
 export function AskHari() {
